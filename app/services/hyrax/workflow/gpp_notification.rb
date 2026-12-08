@@ -30,6 +30,15 @@ module Hyrax
         Role.find_by(name: 'library_reviewers').users.to_a
       end
 
+      # Users in submission_notifications role, falls back to library_reviewers if none
+      def submission_notifications
+        users = Role.find_by(name: 'submission_notifications')&.users.to_a
+        return users if users.present?
+
+        Rails.logger.error('submission_notifications role missing or empty.')
+        library_reviewers
+      end
+
       # User who deposited the work
       def depositor
         ::User.where(email: document.depositor).first
