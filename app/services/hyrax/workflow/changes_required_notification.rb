@@ -4,7 +4,7 @@ module Hyrax
   module Workflow
     class ChangesRequiredNotification < GppNotification
       def workflow_recipients
-        { to: library_reviewers << depositor }
+        { to: submission_notifications << depositor }
       end
 
       def subject

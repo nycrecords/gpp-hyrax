@@ -4,7 +4,7 @@ module Hyrax
   module Workflow
     class PendingReviewNotification < GppNotification
       def workflow_recipients
-        { to: library_reviewers }
+        { to: submission_notifications }
       end
 
       def subject
